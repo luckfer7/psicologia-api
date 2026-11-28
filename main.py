@@ -1,3 +1,7 @@
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from fastapi import FastAPI
 from database.database import engine, Base, SessionLocal, get_db
 from models.paciente import Paciente
