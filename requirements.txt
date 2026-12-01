@@ -6,7 +6,8 @@ alembic==1.18.5
 python-jose==3.5.0
 python-multipart==0.0.32
 passlib==1.7.4
-bcrypt==5.0.0
+bcrypt==4.2.1
 greenlet==3.5.4
 psycopg[binary]>=3.2,<4
+psycopg2-binary
 python-dotenv
