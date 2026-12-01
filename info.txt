@@ -8,3 +8,5 @@ python -m uvicorn main:app --reload
 nome: lucas
 login: lucas@teste.com
 senha: 123456
+
+https://psicologia-api-back.vercel.app/ 

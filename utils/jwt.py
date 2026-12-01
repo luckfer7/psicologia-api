@@ -1,16 +1,17 @@
-from datetime import datetime, timedelta
+import os
+from datetime import datetime, timedelta, timezone
 from jose import jwt
 
-SECRET_KEY = "uma-chave-bem-grande-e-secreta"
+SECRET_KEY = os.getenv("SECRET_KEY", "uma-chave-bem-grande-e-secreta") 
 
-ALGORITHM = "HS256"
+ALGORITHM = os.getenv("ALGORITHM", "HS256")
 
-ACESS_TOKEN_EXPIRE_MINUTES = 60
+ACESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACESS_TOKEN_EXPIRE_MINUTES", "60"))
 
 def criar_token(dados: dict):
     dados_token = dados.copy()
 
-    expire = datetime.utcnow() + timedelta(
+    expire = datetime.now(timezone.utc) + timedelta(
         minutes=ACESS_TOKEN_EXPIRE_MINUTES
     )
 
