@@ -4,7 +4,7 @@ from sqlalchemy import Column, String, Integer, DateTime, ForeignKey, Numeric
 from database.database import Base
 
 class Sessao (Base):
-    __tablename__ = "Sessao"
+    __tablename__ = "sessao"
     id = Column(Integer, primary_key=True, index=True)
     paciente_id = Column(Integer, ForeignKey("pacientes.id"))
     data_horario = Column(DateTime)
@@ -16,7 +16,7 @@ class Sessao (Base):
         default=0
     )
     pagamentos = relationship(
-        "Pagamento",
+        "pagamento",
         back_populates="sessao",
         cascade="all, delete-orphan"
     )
