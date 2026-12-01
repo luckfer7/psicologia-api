@@ -9,7 +9,7 @@ class Pagamento (Base):
     id = Column(Integer, primary_key=True, index=True)
     sessao_id = Column(
         Integer,
-        ForeignKey("Sessao.id"),
+        ForeignKey("sessao.id"),
         nullable=False
     )
     paciente_id = Column(Integer, ForeignKey("pacientes.id"))
@@ -22,6 +22,6 @@ class Pagamento (Base):
     ) #aqui vai ser enum
     observacao = Column(Text, nullable=True)
     sessao = relationship(
-        "Sessao",
+        "sessao",
         back_populates="pagamentos"
     )
