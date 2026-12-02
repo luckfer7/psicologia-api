@@ -59,7 +59,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins= [
         #"http://localhost:5173",
-        "https://psimanager-ebon.vercel.app/"
+        "https://psimanager-ebon.vercel.app"
 
     ],
     allow_credentials=True,
