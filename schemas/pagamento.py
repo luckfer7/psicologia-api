@@ -27,17 +27,19 @@ class ResumofinanceiroSessao(BaseModel):
     total_pago: Decimal
     saldo_pendente: Decimal
     status: str
+class PagamentoForma (str, Enum):
+    pix = "pix"
+    dinheiro = "dinheiro"
+    credito = "credito"
+    debito = "debito"
+    
 class Pagamento(BaseModel):
     paciente_id: int
     valor: Decimal
     forma_de_pagamento: PagamentoForma
     status_de_pagamento: PagamentoStatus
 
-class PagamentoForma (str, Enum):
-    pix = "pix"
-    dinheiro = "dinheiro"
-    credito = "credito"
-    debito = "debito"
+
 
 class PagamentoStatus (str, Enum):
     pago = "pago"
