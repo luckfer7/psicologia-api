@@ -1,8 +1,18 @@
 from pydantic import BaseModel, Field
 from typing import Optional
-from datetime import date, datetime
+from datetime import datetime
 from decimal import Decimal
 from enum import Enum
+
+class PagamentoForma (str, Enum):
+    pix = "pix"
+    dinheiro = "dinheiro"
+    credito = "credito"
+    debito = "debito"
+
+class PagamentoStatus (str, Enum):
+    pago = "pago"
+    pendente = "pendente"
 
 class PagamentoCreate(BaseModel):
     sessao_id: int
@@ -27,11 +37,6 @@ class ResumofinanceiroSessao(BaseModel):
     total_pago: Decimal
     saldo_pendente: Decimal
     status: str
-class PagamentoForma (str, Enum):
-    pix = "pix"
-    dinheiro = "dinheiro"
-    credito = "credito"
-    debito = "debito"
     
 class Pagamento(BaseModel):
     paciente_id: int
@@ -40,7 +45,3 @@ class Pagamento(BaseModel):
     status_de_pagamento: PagamentoStatus
 
 
-
-class PagamentoStatus (str, Enum):
-    pago = "pago"
-    pendente = "pendente"
