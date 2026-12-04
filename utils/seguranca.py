@@ -6,8 +6,6 @@ pwd_context = CryptContext(
 )
 
 def gerar_hash(senha: str):
-    print(senha)
-    print(type(senha))
     return pwd_context.hash(senha)
 
 def verificar_senha(senha: str, hash_salvo: str):
